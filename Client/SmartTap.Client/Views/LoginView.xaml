@@ -1,0 +1,59 @@
+<mah:MetroWindow x:Class="SmartTap.Client.Views.LoginView"
+                 xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                 xmlns:mah="http://metro.mahapps.com/winfx/xaml/controls"
+                 Title="SmartTap - Login"
+                 Height="450"
+                 Width="400"
+                 WindowStartupLocation="CenterScreen"
+                 ResizeMode="NoResize"
+                 GlowBrush="{DynamicResource AccentColorBrush}">
+    <Grid Margin="32">
+        <StackPanel VerticalAlignment="Center" Spacing="16">
+            <TextBlock Text="SmartTap"
+                       FontSize="32"
+                       FontWeight="Bold"
+                       HorizontalAlignment="Center"
+                       Margin="0,0,0,8"/>
+            <TextBlock Text="Sistem Absensi Siswa"
+                       FontSize="16"
+                       HorizontalAlignment="Center"
+                       Foreground="{DynamicResource MahApps.Brushes.Gray.Brush}"
+                       Margin="0,0,0,24"/>
+
+            <TextBox mah:TextBoxHelper.ClearTextButton="True"
+                     Text="{Binding Username, UpdateSourceTrigger=PropertyChanged}"
+                     mah:TextBoxHelper.Watermark="Username"
+                     Margin="0,0,0,8"/>
+
+            <PasswordBox x:Name="PasswordBox"
+                         mah:PasswordBoxHelper.ClearTextButton="True"
+                         mah:PasswordBoxHelper.Watermark="Password"
+                         Margin="0,0,0,8"/>
+
+            <TextBox Text="{Binding ServerUrl, UpdateSourceTrigger=PropertyChanged}"
+                     mah:TextBoxHelper.Watermark="Server URL"
+                     Margin="0,0,0,16"/>
+
+            <TextBlock Text="{Binding ErrorMessage}"
+                       Foreground="Red"
+                       TextWrapping="Wrap"
+                       Visibility="{Binding ErrorMessage, Converter={StaticResource StringToVisibilityConverter}}"
+                       Margin="0,0,0,8"/>
+
+            <Button Content="Masuk"
+                    Command="{Binding LoginCommand}"
+                    IsEnabled="{Binding IsLoading, Converter={StaticResource InverseBooleanConverter}}"
+                    Height="40"
+                    FontSize="16"
+                    Margin="0,8,0,0"
+                    Style="{StaticResource MahApps.Styles.Button.Square.Accent}"/>
+
+            <ProgressBar IsIndeterminate="True"
+                         Visibility="{Binding IsLoading, Converter={StaticResource BooleanToVisibilityConverter}}"
+                         Height="4"
+                         Margin="0,8,0,0"/>
+        </StackPanel>
+    </Grid>
+</mah:MetroWindow>
+

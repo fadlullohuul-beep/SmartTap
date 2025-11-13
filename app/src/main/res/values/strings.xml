@@ -1,0 +1,8 @@
+<resources>
+    <string name="app_name">SmartTap Attendance</string>
+    <string name="menu_dashboard">Dashboard</string>
+    <string name="menu_attendance">Absensi</string>
+    <string name="menu_recap">Rekap</string>
+    <string name="menu_settings">Pengaturan</string>
+</resources>
+

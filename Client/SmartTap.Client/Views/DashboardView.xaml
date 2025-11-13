@@ -1,0 +1,27 @@
+<UserControl x:Class="SmartTap.Client.Views.DashboardView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d">
+    <Grid>
+        <StackPanel>
+            <TextBlock Text="Dashboard"
+                       FontSize="24"
+                       FontWeight="Bold" />
+            <ListView ItemsSource="{Binding Students}">
+                <ListView.View>
+                    <GridView>
+                        <GridViewColumn Header="Nama" DisplayMemberBinding="{Binding Name}" Width="200"/>
+                        <GridViewColumn Header="Kelas" DisplayMemberBinding="{Binding ClassName}" Width="120"/>
+                        <GridViewColumn Header="Total Poin" DisplayMemberBinding="{Binding TotalPoints}" Width="120"/>
+                    </GridView>
+                </ListView.View>
+            </ListView>
+        </StackPanel>
+    </Grid>
+</UserControl>
+
+
+
+

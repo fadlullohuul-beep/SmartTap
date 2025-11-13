@@ -1,0 +1,32 @@
+<UserControl x:Class="SmartTap.Client.Views.AttendanceView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d">
+    <DockPanel>
+        <StackPanel Orientation="Horizontal"
+                    DockPanel.Dock="Top"
+                    Margin="0,0,0,12"
+                    HorizontalAlignment="Right"
+                    Spacing="12">
+            <DatePicker SelectedDate="{Binding SelectedDate}" />
+            <Button Content="Refresh" Command="{Binding RefreshCommand}" />
+            <TextBlock Text="{Binding StatusMessage}" VerticalAlignment="Center" />
+        </StackPanel>
+        <DataGrid ItemsSource="{Binding Records}"
+                  AutoGenerateColumns="False">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Nama" Binding="{Binding StudentId}" Width="*"/>
+                <DataGridTextColumn Header="Tanggal" Binding="{Binding AttendanceDate}" Width="*"/>
+                <DataGridTextColumn Header="Masuk" Binding="{Binding CheckInTime}" Width="*"/>
+                <DataGridTextColumn Header="Pulang" Binding="{Binding CheckOutTime}" Width="*"/>
+                <DataGridTextColumn Header="Status" Binding="{Binding Status}" Width="*"/>
+            </DataGrid.Columns>
+        </DataGrid>
+    </DockPanel>
+</UserControl>
+
+
+
+
